@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soal D</title>
+</head>
+<body>
+<h2>Soal D – Visualisasi Data</h2>
+
+<h3>Bar Chart Tahun 2019</h3>
+<img src="{{ url_for('static', filename='grafik/bar2019.png') }}">
+
+<h3>Line Chart Total per Tahun</h3>
+<img src="{{ url_for('static', filename='grafik/line.png') }}">
+
+<h3>Data (CRUD)</h3>
+<table border="1">
+{% for d in data %}
+<tr>
+    <td>{{ d.nama_kabupaten_kota }}</td>
+    <td>{{ d.jumlah_penderita_dm }}</td>
+    <td>{{ d.tahun }}</td>
+    <td>
+        <a href="/data/edit/{{ d.rowid }}">Edit</a> |
+        <a href="/data/hapus/{{ d.rowid }}">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">Kembali</a>
+</body>
+</html>

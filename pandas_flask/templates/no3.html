@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soal C</title>
+</head>
+<body>
+<h2>Soal C – Agregasi & Transformasi</h2>
+
+<h3>Total Penderita per Tahun</h3>
+{{ total_per_tahun|safe }}
+
+<h3>Rata-rata per Kabupaten/Kota</h3>
+{{ rata_per_kab|safe }}
+
+<h3>Data + Kategori</h3>
+{{ kategori|safe }}
+
+<h3>CRUD</h3>
+<table border="1">
+{% for d in data %}
+<tr>
+    <td>{{ d.nama_kabupaten_kota }}</td>
+    <td>{{ d.jumlah_penderita_dm }}</td>
+    <td>{{ d.tahun }}</td>
+    <td>
+        <a href="/data/edit/{{ d.rowid }}">Edit</a> |
+        <a href="/data/hapus/{{ d.rowid }}">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">Kembali</a>
+</body>
+</html>

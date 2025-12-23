@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Data</title>
+</head>
+<body>
+<h2>Edit Data DM</h2>
+
+<form method="POST">
+    Kabupaten/Kota:<br>
+    <input type="text" name="kabupaten" value="{{ row.nama_kabupaten_kota }}" required><br><br>
+
+    Jumlah Penderita:<br>
+    <input type="number" name="jumlah" value="{{ row.jumlah_penderita_dm }}" required><br><br>
+
+    Tahun:<br>
+    <input type="number" name="tahun" value="{{ row.tahun }}" required><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<br>
+<a href="/data">Kembali</a>
+</body>
+</html>

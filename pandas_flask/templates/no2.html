@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soal B</title>
+</head>
+<body>
+<h2>Soal B – Filtering & Sorting</h2>
+
+<h3>Data Tahun 2019</h3>
+{{ df_2019|safe }}
+
+<h3>Jumlah DM > 100.000</h3>
+{{ lebih_100k|safe }}
+
+<h3>Top 10 Tahun 2019</h3>
+{{ top10|safe }}
+
+<h3>CRUD Data</h3>
+<table border="1">
+{% for d in data %}
+<tr>
+    <td>{{ d.nama_kabupaten_kota }}</td>
+    <td>{{ d.jumlah_penderita_dm }}</td>
+    <td>{{ d.tahun }}</td>
+    <td>
+        <a href="/data/edit/{{ d.rowid }}">Edit</a> |
+        <a href="/data/hapus/{{ d.rowid }}">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">Kembali</a>
+</body>
+</html>

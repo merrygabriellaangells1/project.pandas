@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soal A</title>
+</head>
+<body>
+<h2>Soal A – Eksplorasi Data</h2>
+
+<h3>Head</h3>
+{{ head|safe }}
+
+<h3>Tail</h3>
+{{ tail|safe }}
+
+<h3>Info DataFrame</h3>
+<pre>{{ info }}</pre>
+
+<h3>Statistik Deskriptif</h3>
+{{ describe|safe }}
+
+<h3>Data (CRUD)</h3>
+<a href="/data/tambah">+ Tambah Data</a>
+<table border="1">
+{% for d in data %}
+<tr>
+    <td>{{ d.nama_kabupaten_kota }}</td>
+    <td>{{ d.jumlah_penderita_dm }}</td>
+    <td>{{ d.tahun }}</td>
+    <td>
+        <a href="/data/edit/{{ d.rowid }}">Edit</a> |
+        <a href="/data/hapus/{{ d.rowid }}">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">Kembali</a>
+</body>
+</html>

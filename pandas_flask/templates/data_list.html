@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data DM</title>
+</head>
+<body>
+<h2>Data Penderita DM</h2>
+
+<a href="/data/tambah">+ Tambah Data</a>
+<br><br>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+      {% for msg in messages %}
+        <li>{{ msg }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<table border="1" cellpadding="5">
+<tr>
+    <th>Kab/Kota</th>
+    <th>Jumlah</th>
+    <th>Tahun</th>
+    <th>Aksi</th>
+</tr>
+{% for d in data %}
+<tr>
+    <td>{{ d.nama_kabupaten_kota }}</td>
+    <td>{{ d.jumlah_penderita_dm }}</td>
+    <td>{{ d.tahun }}</td>
+    <td>
+        <a href="/data/edit/{{ d.rowid }}">Edit</a> |
+        <a href="/data/hapus/{{ d.rowid }}" onclick="return confirm('Hapus data?')">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">Kembali</a>
+</body>
+</html>
